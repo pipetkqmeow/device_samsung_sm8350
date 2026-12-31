@@ -34,3 +34,11 @@ allow hal_bluetooth_default hwservicemanager_prop:file { read getattr map open }
 
 binder_call(hal_bluetooth_default, gpuservice)
 allow hal_bluetooth_default gpuservice:fd use;
+
+# The vendor HAL exports its tty (sys.bluetooth.tty) and drives the
+# bluetooth sleep/lpm proc node to power the chip.
+allow hal_bluetooth_default proc:file { open read write getattr };
+allow hal_bluetooth_default proc:dir search;
+
+# /sys/devices/platform/soc/soc:bt_driver/rfkill/rfkill0/{state,type}
+allow hal_bluetooth_default sysfs_bluetooth_writable:file rw_file_perms;

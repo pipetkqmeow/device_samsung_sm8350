@@ -23,3 +23,14 @@ allow hal_camera_default camera_config_prop:file { read open getattr map };
 allow hal_camera_default hal_system_suspend_service:service_manager find;
 allow hal_camera_default hal_thermal_samsung_hwservice:hwservice_manager find;
 binder_call(hal_camera_default, hal_thermal_default)
+
+get_prop(hal_camera_default, vendor_camera_prop)
+set_prop(hal_camera_default, vendor_camera_prop)
+
+
+# Samsung camera HAL reads a broad set of vendor/system properties
+allow hal_camera_default vendor_property_type:file { getattr open read map };
+get_prop(hal_camera_default, system_prop)
+
+# Camera HAL enumerates all platform/vendor properties
+allow hal_camera_default property_type:file { getattr open read map };

@@ -9,3 +9,16 @@ allow hal_keymaster_default efs_file:dir search;
 # /mnt/vendor/efs/DAK/
 allow hal_keymaster_default prov_efs_file:dir search;
 allow hal_keymaster_default prov_efs_file:file { read open getattr };
+get_prop(hal_keymaster_default, vendor_tee_listener_prop)
+
+
+# StrongBox / SPU keymaster access
+allow hal_keymaster_default vendor_spcom_device:chr_file rw_file_perms;
+allow hal_keymaster_default vendor_skp_device:chr_file rw_file_perms;
+allow hal_keymaster_default vendor_sp_keymaster_device:chr_file rw_file_perms;
+allow hal_keymaster_default vendor_spss_utils_device:chr_file rw_file_perms;
+allow hal_keymaster_default vendor_sp_ssr_device:chr_file rw_file_perms;
+get_prop(hal_keymaster_default, vendor_spcomlib_prop)
+
+# StrongBox keymaster service communication
+binder_call(hal_keymaster_default, vendor_hal_keymaster_qti)

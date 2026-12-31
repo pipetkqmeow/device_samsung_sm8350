@@ -1,0 +1,35 @@
+# Hermes / Weaver / StrongBox key storage daemon
+type hermesd, domain;
+type hermesd_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(hermesd)
+hal_server_domain(hermesd, hal_weaver)
+
+# Wrapper execs /vendor/bin/hermesd without a domain transition
+allow hermesd hermesd_exec:file execute_no_trans;
+
+# Gatekeeper data used by Hermes
+allow hermesd vendor_gatekeeper_data_file:dir create_dir_perms;
+allow hermesd vendor_gatekeeper_data_file:file create_file_perms;
+
+# Gatekeeper HAL talks to Hermes over its socket
+allow hal_gatekeeper_default hermes_socket:sock_file write;
+allow hal_gatekeeper_default hermesd:unix_stream_socket connectto;
+allow hal_gatekeeper_default vendor_gatekeeper_data_file:dir r_dir_perms;
+
+# Devices used directly by Hermes and the SPU init wrapper
+allow hermesd { k250a_device ssp_device tz_user_device tee_device ion_device }:chr_file rw_file_perms;
+allow hermesd { vendor_spcom_device vendor_skp_device vendor_sp_keymaster_device vendor_spss_utils_device }:chr_file rw_file_perms;
+
+# Properties
+get_prop(hermesd, vendor_spcomlib_prop)
+get_prop(hermesd, vendor_tee_listener_prop)
+get_prop(hermesd, vendor_disable_spu_prop)
+get_prop(hermesd, vendor_securenvm_prop)
+set_prop(hermesd, vendor_securenvm_prop)
+get_prop(hermesd, vendor_securehw_prop)
+set_prop(hermesd, vendor_securehw_prop)
+unix_socket_connect(hermesd, property, init)
+
+# Capabilities required by the service definition
+allow hermesd self:capability2 wake_alarm;

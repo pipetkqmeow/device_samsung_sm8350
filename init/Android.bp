@@ -24,6 +24,34 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
+    name: "hermesd.rc",
+    src: "hermesd.rc",
+    sub_dir: "init",
+    soc_specific: true,
+}
+
+prebuilt_etc {
+    name: "init.spdaemon.rc",
+    src: "init.spdaemon.rc",
+    sub_dir: "init",
+    soc_specific: true,
+}
+
+prebuilt_etc {
+    name: "android.hardware.keymaster@4.0-strongbox-service-qti.rc",
+    src: "android.hardware.keymaster@4.0-strongbox-service-qti.rc",
+    sub_dir: "init",
+    soc_specific: true,
+}
+
+prebuilt_etc {
+    name: "vendor.samsung.hardware.security.fkeymaster-service.rc",
+    src: "vendor.samsung.hardware.security.fkeymaster-service.rc",
+    sub_dir: "init",
+    soc_specific: true,
+}
+
+prebuilt_etc {
     name: "init.o1q.rc",
     src: "init.o1q.rc",
     sub_dir: "init/hw",

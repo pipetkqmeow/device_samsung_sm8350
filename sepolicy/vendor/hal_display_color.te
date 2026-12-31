@@ -1,0 +1,5 @@
+# Display color HAL: allow writing the lcd/backlight sysfs node for brightness control
+allow vendor_hal_display_color_default sysfs_backlight_writable:file { write open };
+allow vendor_hal_display_color_default sysfs_backlight_writable:dir r_dir_perms;
+allow vendor_hal_display_color_default sysfs_lcd_writable:file { write open };
+allow vendor_hal_display_color_default sysfs_lcd_writable:dir r_dir_perms;

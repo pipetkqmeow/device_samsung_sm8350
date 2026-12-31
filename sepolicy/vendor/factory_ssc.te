@@ -9,7 +9,7 @@ allow factory_ssc self:netlink_socket { create bind write read };
 
 # EFS
 allow factory_ssc efs_file:dir search;
-allow factory_ssc app_efs_file:file { read open };
+allow factory_ssc app_efs_file:file { read open getattr };
 allow factory_ssc app_efs_file:dir search;
 
 allow factory_ssc property_socket:sock_file write;
@@ -17,3 +17,5 @@ allow factory_ssc property_socket:sock_file write;
 unix_socket_connect(factory_ssc, property, init)
 
 set_prop(factory_ssc, vendor_sensors_prop)
+
+get_prop(factory_ssc, default_prop)

@@ -4,3 +4,9 @@ set_prop(tee, vendor_qseecomd_prop)
 # This is for randomly generated TEE directories in /efs
 allow tee efs_file:dir { search read write open add_name };
 allow tee efs_file:file { read write open getattr create };
+
+
+# qseecomd / TEE logging and gatekeeper/vendor data
+allow tee kmsg_device:chr_file { open write };
+allow tee vendor_gatekeeper_data_file:dir rw_dir_perms;
+allow tee vendor_gatekeeper_data_file:file rw_file_perms;

@@ -10,6 +10,8 @@ genfscon sysfs /class/sensor_event                                              
 genfscon sysfs /class/fingerprint/fingerprint                                                               u:object_r:sysfs_fingerprint:s0
 
 genfscon sysfs /devices/virtual/tas25xx/                                                                    u:object_r:sysfs_audio_writable:s0
+genfscon sysfs /devices/virtual/cirrus/                                                        u:object_r:sysfs_audio_writable:s0
+genfscon sysfs /devices/virtual/cirrus/cirrus_cal/                                           u:object_r:sysfs_audio_writable:s0
 genfscon sysfs /class/cirrus/                                                                               u:object_r:sysfs_audio_writable:s0
 
 genfscon sysfs /devices/virtual/mdnie                                                                       u:object_r:sysfs_mdnie_writable:s0
@@ -100,3 +102,21 @@ genfscon sysfs /power/                                                          
 
 genfscon sysfs /wifi                                                                                        u:object_r:sysfs_wifi:s0
 genfscon sysfs /module/dhd                                                                                  u:object_r:sysfs_ss_writable:s0
+
+# Additional Samsung sysfs nodes
+genfscon sysfs /devices/virtual/sec/sec-cf-thermistor/                                                  u:object_r:sysfs_thermal:s0
+genfscon sysfs /devices/virtual/audio/amp/                                                              u:object_r:sysfs_thermal:s0
+genfscon sysfs /devices/platform/soc/99c000.i2c/i2c-36/36-0066/max77705-charger/                         u:object_r:sysfs_battery:s0
+genfscon sysfs /devices/platform/soc/99c000.i2c/i2c-36/36-0066/max77705-fuelgauge/wakeup/               u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/990000.i2c/i2c-34/34-0048/input/                                   u:object_r:sysfs_power_writable:s0
+genfscon sysfs /devices/platform/i2c@30/i2c-30/30-003b/power_supply/                                 u:object_r:sysfs_battery:s0
+genfscon sysfs /devices/platform/soc/abb0000.qcom,evass/subsys2/wakeup/                                   u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/99c000.i2c/i2c-36/36-0066/max77705-fuelgauge/power_supply/                       u:object_r:sysfs_battery:s0
+genfscon sysfs /devices/platform/soc/99c000.i2c/i2c-36/36-0057/power_supply/                                           u:object_r:sysfs_battery:s0
+genfscon sysfs /devices/platform/soc/188101c.qcom,spss/subsys8/wakeup/                                   u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/99c000.i2c/i2c-36/36-0066/wakeup/                                   u:object_r:sysfs_wakeup:s0
+
+# Bluetooth rfkill (canonical sysfs path; platform genfs uses /class symlink path which does not match)
+genfscon sysfs /devices/platform/soc/soc:bt_driver/rfkill/rfkill0/state                                       u:object_r:sysfs_bluetooth_writable:s0
+genfscon sysfs /devices/platform/soc/soc:bt_driver/rfkill/rfkill0/type                                        u:object_r:sysfs_bluetooth_writable:s0
+genfscon sysfs /devices/platform/soc/soc:qcom,qbt2000/wakeup/                                       u:object_r:sysfs_wakeup:s0

@@ -1,0 +1,16 @@
+# Light HAL: device-specific LED/sysfs permissions for hal_light_default
+# (the hal_light_default type itself is declared in the base HAL policy)
+
+allow hal_light_default sysfs_leds:dir { open read search };
+allow hal_light_default sysfs_leds:file { getattr open read write };
+allow hal_light_default sysfs_graphics:dir { open read search };
+allow hal_light_default sysfs_graphics:file { getattr open read write };
+allow hal_light_default graphics_device:dir search;
+
+# Backlight / LCD sysfs nodes used by Samsung light HAL
+allow hal_light_default sysfs_backlight_writable:dir search;
+allow hal_light_default sysfs_backlight_writable:lnk_file { read getattr open };
+allow hal_light_default sysfs_backlight_writable:file { getattr open read };
+allow hal_light_default sysfs_lcd_writable:dir search;
+allow hal_light_default sysfs_lcd_writable:lnk_file { read getattr open };
+allow hal_light_default sysfs_lcd_writable:file { getattr open read write };

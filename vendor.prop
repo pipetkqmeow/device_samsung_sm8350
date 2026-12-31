@@ -139,7 +139,7 @@ ro.surface_flinger.supports_background_blur=1
 
 # Fingerprint
 ro.vendor.fingerprint.type=udfps
-ro.vendor.fingerprint.sensor_location=540|2137|120
+ro.vendor.fingerprint.sensor_location=540|1860|120
 ro.vendor.fingerprint.max_enrollments=3
 
 # Gatekeeper

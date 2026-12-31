@@ -44,6 +44,19 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libui_shim.so'),
     ('vendor/etc/init/nxp.android.hardware.nfc@1.2-service.rc', 'vendor/etc/init/vendor.samsung.hardware.wifi@2.0-service.rc'): blob_fixup()
         .regex_replace(r'[ ]*interface vendor\.samsung\.[^\n]*\n', ''),
+    # Blob's DT_SONAME is libfidoauthnr_arm64.so, but it is installed as
+    # libfidoauthnr_v2.so. Nothing references the original SONAME, so align it
+    # with the file name to satisfy check_elf_file.
+    'vendor/lib64/libfidoauthnr_v2.so': blob_fixup()
+        .fix_soname(),
+    # Shorten the hard-coded 4s restore delay before Hermes reads the
+    # hardware-backed HVR credential (index 11) to 0.2s so it completes
+    # before FingerprintService starts enumerating templates.
+    'vendor/bin/hermesd': blob_fixup()
+        .binary_regex_replace(
+            bytes.fromhex('0400000000000000000000000000000001'),
+            bytes.fromhex('000000000000000000c2eb0b0000000001'),
+        ),
 }  # fmt: skip
 
 module = ExtractUtilsModule(

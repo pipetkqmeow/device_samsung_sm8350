@@ -3,6 +3,10 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# Allow adb without authorization (needed while debugging bring-up; also
+# overrides vendor/lineage's userdebug ro.adb.secure=1 in system_ext).
+WITH_ADB_INSECURE := true
+
 DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
 
 # Dalvik
@@ -26,6 +30,16 @@ PRODUCT_ENFORCE_RRO_TARGETS := *
 # VNDK
 PRODUCT_TARGET_VNDK_VERSION := 30
 
+# Lights HAL: stock AIDL stub from the VNDK v30 APEX (see light/Android.bp)
+PRODUCT_PACKAGES += \
+    android.hardware.light-V1-ndk_platform.stock
+
+# The stock display stack needs libgrallocusage; build it from source
+# instead of shipping the stock blob (whose module name collides).
+PRODUCT_PACKAGES += \
+    libgrallocusage
+
+
 # No A/B
 AB_OTA_UPDATER := false
 
@@ -37,12 +51,15 @@ PRODUCT_COPY_FILES += \
     $(foreach module,$(wildcard $(LOCAL_PATH)/prebuilt/modules/*.ko),\
         $(module):$(TARGET_COPY_OUT_VENDOR)/lib/modules/$(notdir $(module)))
 
+# Additional kernel modules from stock vendor (5.4-gki and config files)
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/prebuilt/modules/modules.load:$(TARGET_COPY_OUT_VENDOR)/lib/modules/modules.load \
-    $(LOCAL_PATH)/prebuilt/modules/modules.dep:$(TARGET_COPY_OUT_VENDOR)/lib/modules/modules.dep \
-    $(LOCAL_PATH)/prebuilt/modules/modules.alias:$(TARGET_COPY_OUT_VENDOR)/lib/modules/modules.alias \
-    $(LOCAL_PATH)/prebuilt/modules/modules.softdep:$(TARGET_COPY_OUT_VENDOR)/lib/modules/modules.softdep \
-    $(LOCAL_PATH)/prebuilt/modules/modules.blocklist:$(TARGET_COPY_OUT_VENDOR)/lib/modules/modules.blocklist
+    $(foreach module,$(wildcard $(LOCAL_PATH)/prebuilt/modules/5.4-gki/*.ko),\
+        $(module):$(TARGET_COPY_OUT_VENDOR)/lib/modules/5.4-gki/$(notdir $(module))) \
+    $(LOCAL_PATH)/prebuilt/modules.modules.load:$(TARGET_COPY_OUT_VENDOR)/lib/modules/modules.load \
+    $(LOCAL_PATH)/prebuilt/modules.modules.dep:$(TARGET_COPY_OUT_VENDOR)/lib/modules/modules.dep \
+    $(LOCAL_PATH)/prebuilt/modules.modules.alias:$(TARGET_COPY_OUT_VENDOR)/lib/modules/modules.alias \
+    $(LOCAL_PATH)/prebuilt/modules.modules.blocklist:$(TARGET_COPY_OUT_VENDOR)/lib/modules/modules.blocklist \
+    $(LOCAL_PATH)/prebuilt/modules.modules.softdep:$(TARGET_COPY_OUT_VENDOR)/lib/modules/modules.softdep
 
 # Touchscreen modules for recovery are copied from recovery/root/lib/modules
 # (build/make picks up $(TARGET_DEVICE_DIR)/recovery/root into the ramdisk)
@@ -52,6 +69,10 @@ PRODUCT_PACKAGES += \
     fstab.ramplus \
     init.audio.samsung.rc \
     init.fingerprint.rc \
+    hermesd.rc \
+    init.spdaemon.rc \
+    android.hardware.keymaster@4.0-strongbox-service-qti.rc \
+    vendor.samsung.hardware.security.fkeymaster-service.rc \
     init.o1q.rc \
     init.qcom.rc \
     init.qcom.recovery.rc \
@@ -91,6 +112,10 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/init/fstab.qcom:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.default \
     $(LOCAL_PATH)/init/fstab.qcom:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom
 
+# Hermes SPU initialization wrapper
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/prebuilt/hermes/hermesd_spu_wrap:$(TARGET_COPY_OUT_VENDOR)/bin/hermesd_spu_wrap
+
 # Audio
 PRODUCT_PACKAGES += \
     android.hardware.audio.service \
@@ -126,10 +151,8 @@ PRODUCT_PACKAGES += \
     android.hardware.bluetooth.audio-impl
 
 # Camera
-PRODUCT_PACKAGES += \
-    android.hardware.camera.provider-service.samsung
-
-$(call soong_config_set_bool,samsungCameraVars,needs_sec_reserved_field,true)
+# Stock Samsung HIDL provider (vendor.samsung.hardware.camera.provider@4.0)
+# is shipped by vendor/samsung/o1q.
 
 # CAS
 PRODUCT_PACKAGES += \

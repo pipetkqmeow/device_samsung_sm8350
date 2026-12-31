@@ -12,3 +12,6 @@ vendor.samsung.hardware.radio.network.ISehRadioNetwork/slot1        u:object_r:h
 vendor.samsung.hardware.radio.network.ISehRadioNetwork/slot2        u:object_r:hal_radio_service:s0
 vendor.samsung.hardware.radio.sim.ISehRadioSim/slot1                u:object_r:hal_radio_service:s0
 vendor.samsung.hardware.radio.sim.ISehRadioSim/slot2                u:object_r:hal_radio_service:s0
+
+# Samsung fkeymaster
+vendor.samsung.hardware.security.fkeymaster.ISehFkeymaster/default                   u:object_r:hal_fkey_service:s0

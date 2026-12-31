@@ -6,3 +6,6 @@ ro.security.keystore.keytype=sakv2,gak
 
 # RIL
 ro.vendor.qti.va_aosp.support=1
+
+# Debugging: no adb authorization dialog needed
+ro.adb.secure=0

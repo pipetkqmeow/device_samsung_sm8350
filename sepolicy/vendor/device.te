@@ -10,3 +10,9 @@ type drb_device, dev_type;
 type fp_sensor_device, dev_type;
 type radio_qos_device, dev_type;
 
+
+# Security devices / sockets
+type k250a_device, dev_type;
+type ssp_device, dev_type;
+type tz_user_device, dev_type;
+type hermes_socket, file_type;

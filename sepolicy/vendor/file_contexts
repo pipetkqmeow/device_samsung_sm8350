@@ -67,3 +67,31 @@
 /(vendor|system/vendor)/bin/hw/android\.hardware\.vibrator\-service\.samsung                                u:object_r:hal_vibrator_default_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.health-service\.samsung                                   u:object_r:hal_health_default_exec:s0
 /(vendor|system/vendor)/bin/hw/sehradiomanager                                                              u:object_r:sehradiomanager_exec:s0
+
+# Bluetooth / Lights HAL services
+/vendor/bin/hw/android\.hardware\.bluetooth@1\.0-service                 u:object_r:hal_bluetooth_default_exec:s0
+/vendor/bin/hw/vendor\.samsung\.hardware\.light-service                 u:object_r:hal_light_default_exec:s0
+/vendor/bin/hw/vendor\.samsung\.hardware\.biometrics\.fingerprint@3\.0-service                u:object_r:hal_fingerprint_default_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.samsung\.hardware\.camera\.provider@4\.0-service_64    u:object_r:hal_camera_default_exec:s0
+/sys/class/backlight(/.*)?            u:object_r:sysfs_backlight_writable:s0
+/sys/class/lcd-backlight(/.*)?         u:object_r:sysfs_lcd_writable:s0
+
+# Hermes / SPN / StrongBox / Weaver stack
+/(vendor|system/vendor)/bin/hermesd                                                        u:object_r:hermesd_exec:s0
+/(vendor|system/vendor)/bin/hermesd_spu_wrap                                               u:object_r:hermesd_exec:s0
+/(vendor|system/vendor)/bin/vendor\.samsung\.hardware\.security\.fkeymaster-service     u:object_r:hal_fkey_default_exec:s0
+
+# Security devices
+/dev/k250a                                    u:object_r:k250a_device:s0
+/dev/ssp                                      u:object_r:ssp_device:s0
+/dev/ssp_sensorhub                            u:object_r:ssp_device:s0
+/dev/ssp_data_injection                      u:object_r:ssp_device:s0
+/dev/tzdev                                    u:object_r:tz_user_device:s0
+/dev/tziwsock                                 u:object_r:tz_user_device:s0
+/dev/tziwshmem                                u:object_r:tz_user_device:s0
+/dev/tz_wormhole                              u:object_r:tz_user_device:s0
+/dev/tz_shmem_validator                       u:object_r:tz_user_device:s0
+/dev/socket/hermes_secnvm                     u:object_r:hermes_socket:s0
+
+# Gatekeeper / Hermes data
+/data/vendor/gatekeeper(/.*)?                 u:object_r:vendor_gatekeeper_data_file:s0

@@ -30,3 +30,19 @@ vendor.sys.qseecomd.enable                       u:object_r:vendor_qseecomd_prop
 # wifi
 vendor.wifi.                                     u:object_r:vendor_wifi_prop:s0
 ro.vendor.wifi.                                  u:object_r:vendor_wifi_prop:s0
+vendor.camera.unihal.enable            u:object_r:vendor_camera_prop:s0
+vendor.camera.ppp.                     u:object_r:vendor_camera_prop:s0
+
+# Secure HW / Secure NVM
+security.securenvm.available                   u:object_r:vendor_securenvm_prop:s0
+security.securehw.available                    u:object_r:vendor_securehw_prop:s0
+
+# Factory sensor delay
+ro.factory.sensor.delay.init                   u:object_r:vendor_sensors_prop:s0
+
+# Charger suspend property (stock vendor.prop)
+ro.charger.enable_suspend                     u:object_r:vendor_charger_prop:s0
+
+# Bluetooth HAL tty / rfkill control properties (read/set by libbt-vendor/bt_upio)
+sys.bluetooth.tty                                 u:object_r:vendor_bluetooth_prop:s0
+ro.rfkilldisabled                                 u:object_r:vendor_bluetooth_prop:s0

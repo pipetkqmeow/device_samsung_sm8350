@@ -158,12 +158,10 @@ This is a **starting point** tree, not a finished port. Expect to iterate:
   default` interface (up to 1.2). Shipped: the service blob + its rc +
   VINTF manifest + `libnfc-nxp.conf` / `libnfc-nxp_RF.conf` +
   `libsn100u_fw.so` firmware. No AIDL bridge needed.
-* **Camera** — full Samsung unihal blob set (camera.qcom.so +
-  camera.unihal.default.so + unihal_*.so + per-sensor bins for
-  imx555/imx563/imx374/s5kgw2) is included. The
-  `com.samsung.android.camera.unihal` APEX is not packaged; camera HAL
-  bring-up usually needs extra work (provider 2.6 + Samsung extensions
-  in `hardware/samsung`).
+* **Camera** — stock Samsung HIDL provider (`vendor.samsung.hardware.camera.provider@4.0`,
+  `android.hardware.camera.provider@2.6`), `com.samsung.android.camera.unihal` APEX and
+  the unihal blob set for the IMX555/IMX563/IMX374/S5KGW2 sensors are included.
+  60 FPS video additionally depends on local cameraserver/Aperture patches outside this tree.
 * **Face unlock** — vendor face HAL blobs
   (`vendor.samsung.hardware.biometrics.face@2.0/3.0`) are extracted; an
   AIDL bridge is not wired up yet.
@@ -175,17 +173,16 @@ This is a **starting point** tree, not a finished port. Expect to iterate:
   `/sys/module/dhd/parameters/`. If the HIDL HAL is ever rejected by the
   framework, build `android.hardware.wifi@1.0-default-service` from
   `hardware/interfaces` with libwifi-hal for bcmdhd instead.
-* **Lights** — no light HAL is shipped (screen brightness is handled by
-  the AIDL display composer `setDisplayBrightness`), same as the
-  sm8350/sm7325 LineageOS trees. The stock
-  `vendor.samsung.hardware.light-service` AIDL blob is a known fallback.
-* **Power** — `powerhint.json` ships with SD888 CPU tables
-  (little 1.8 GHz / mid 2.42 GHz / prime 2.84 GHz, Adreno 660 @ 840 MHz)
-  taken from the device sysfs.
+* **Lights** — the stock `vendor.samsung.hardware.light-service` AIDL HAL is
+  shipped with the vendor blobs.
+* **Power / thermal** — `powerhint.json` keeps the stock SD888 frequency tables
+  but defaults to reduced caps (little 1.498 GHz / big 1.997 GHz / prime 2.150 GHz,
+  Adreno 660 315–608 MHz, sustained GPU cap 540 MHz).
 * **Fingerprint** — ultrasonic UDFPS: QBT2000 blobs + `vendor_qbt_device`
   sepolicy + `ro.vendor.fingerprint.type=udfps` /
-  `sensor_location=540|2137|120` (verify against your panel and adjust in
-  `vendor.prop` if the indicator is off).
+  `sensor_location=540|1860|120` (verify against your panel and adjust in
+  `vendor.prop` if the indicator is off). FOD touchscreen mode is enabled at
+  boot in `init/init.fingerprint.rc` for UDFPS enrollment and unlock.
 * **Sensors** — multihal 2.0 with vendor subhals
   (`sensors.ssc.so`, `sensors.grip.so`, `sensors.flicker.so`) + lahaina
   registry JSONs from the device.

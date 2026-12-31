@@ -344,6 +344,11 @@ vendor/lib64/vendor.display.color@1.2.so
 vendor/lib64/vendor.display.color@1.3.so
 vendor/lib64/vendor.display.color@1.4.so
 vendor/lib64/vendor.display.color@1.5.so
+
+# Stock display stack dependencies (composer/allocator/gralloc)
+vendor/lib64/libIDDQD_core.so
+vendor/lib64/libIDDQD_interface.so
+vendor/lib64/libiddqd.uniplugin@1.0.so
 vendor/lib/libgsl.so
 vendor/lib64/libgsl.so
 vendor/lib/libsdm-disp-vndapis.so
@@ -444,6 +449,20 @@ vendor/lib64/vendor.samsung.hardware.security.drk@2.0.so
 vendor/lib64/vendor.samsung.hardware.security.fkeymaster-V1-ndk_platform.so
 vendor/lib64/vendor.samsung.hardware.security.skpm@1.0.so
 vendor/lib64/libhermes_cred.so
+
+# Hermes / SPN / StrongBox / Weaver stack
+vendor/bin/hermesd
+vendor/bin/spdaemon
+vendor/bin/sec_nvm
+vendor/bin/vendor.samsung.hardware.security.fkeymaster-service
+vendor/bin/hw/android.hardware.keymaster@4.0-strongbox-service-qti
+vendor/lib64/libhwvault.so
+vendor/lib64/libese-grdg.so
+vendor/lib64/libshctrl.so
+vendor/etc/secnvm/k250a_00000304_c.img
+vendor/etc/secnvm/k250a_00000306.img
+vendor/etc/vintf/manifest/vendor.samsung.hardware.security.fkeymaster-service.xml
+
 vendor/lib64/libspcom.so
 vendor/lib64/libkeymasterdeviceutils.so
 vendor/lib64/libkeymasterutils.so
@@ -1018,3 +1037,58 @@ vendor/lib64/libVendorSemDataProps.so
 vendor/lib64/libVendorSemTelephonyProps.so
 vendor/lib64/libtriplecam_optical_zoom_control.so
 vendor/lib/libtriplecam_optical_zoom_control.so
+
+# Bluetooth
+vendor/bin/hw/android.hardware.bluetooth@1.0-service
+vendor/lib64/hw/android.hardware.bluetooth@1.0-impl.so
+vendor/lib64/libbt-vendor.so
+vendor/lib64/libwifi-hal.so
+vendor/lib/libwifi-hal.so
+
+# Lights
+vendor/bin/hw/vendor.samsung.hardware.light-service
+vendor/lib64/vendor.samsung.hardware.light-V1-ndk_platform.so
+vendor/etc/init/lights-default-sec.rc
+
+# Display stack (stock blobs override qcom-caf source builds)
+vendor/bin/hw/vendor.qti.hardware.display.allocator-service
+vendor/bin/hw/vendor.qti.hardware.display.composer-service
+vendor/lib64/hw/android.hardware.graphics.mapper@3.0-impl-qti-display.so
+vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl-qti-display.so
+vendor/lib64/hw/gralloc.default.so
+vendor/lib64/libdisplayconfig.qti.so
+vendor/lib64/libdisplaydebug.so
+vendor/lib64/libgralloccore.so
+vendor/lib64/libgralloc.qti.so
+vendor/lib64/libgrallocutils.so
+vendor/lib64/libqdMetaData.so
+vendor/lib64/libqdutils.so
+vendor/lib64/libdrmutils.so
+vendor/lib64/libgpu_tonemapper.so
+vendor/lib64/libhistogram.so
+vendor/lib64/libqservice.so
+vendor/lib64/libsdedrm.so
+vendor/lib64/libsdmcore.so
+vendor/lib64/libsdmutils.so
+vendor/etc/mixer_paths.xml
+vendor/etc/wifi/wpa_supplicant.conf
+
+# Samsung vendor APEXes (camera unihal, biometrics, broadcom wifi)
+vendor/apex/com.samsung.android.authfw.ta.preload.apex
+vendor/apex/com.samsung.android.biometrics.face.signed.apex
+vendor/apex/com.samsung.android.biometrics.fingerprint.signed.apex
+vendor/apex/com.samsung.android.camera.unihal.signed.apex
+vendor/apex/com.samsung.android.wifi.broadcom.signed.apex
+
+# Fingerprint HIDL HAL (feeds the AIDL shim)
+vendor/bin/hw/vendor.samsung.hardware.biometrics.fingerprint@3.0-service
+vendor/etc/init/vendor.samsung.hardware.biometrics.fingerprint@3.0-service.rc
+vendor/etc/init/fingerprint_common.rc
+
+# Camera provider (stock Samsung HIDL)
+vendor/bin/hw/vendor.samsung.hardware.camera.provider@4.0-service_64
+vendor/lib64/vendor.samsung.hardware.camera.device@5.0.so
+vendor/lib64/vendor.samsung.hardware.camera.device@5.0-impl.so
+vendor/lib64/vendor.samsung.hardware.camera.provider@4.0.so
+vendor/lib64/vendor.samsung.hardware.camera.provider@4.0-legacy.so
+vendor/etc/init/vendor.samsung.hardware.camera.provider@4.0-service_64.rc

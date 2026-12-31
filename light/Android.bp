@@ -1,0 +1,25 @@
+//
+// Copyright (C) 2025 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// The stock lights HAL (vendor.samsung.hardware.light-service) is built
+// against the stock VNDK AIDL stub, whose ABI cannot be reproduced by a
+// source build of android.hardware.light-V1-ndk_platform on this branch:
+// the stock binary links against the out-of-line
+// BnLights::getInterfaceVersion/getInterfaceHash symbols. Ship the stock
+// library from the VNDK v30 APEX instead. The module is renamed to avoid a
+// clash with the AIDL module of the same name, and "stem" keeps the on-disk
+// file name the linker resolves.
+cc_prebuilt_library_shared {
+    name: "android.hardware.light-V1-ndk_platform.stock",
+    stem: "android.hardware.light-V1-ndk_platform",
+    srcs: ["android.hardware.light-V1-ndk_platform.so"],
+    vendor: true,
+    soc_specific: true,
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+}

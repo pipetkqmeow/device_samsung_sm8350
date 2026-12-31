@@ -42,3 +42,6 @@ type wifi_efs_file, file_type;
 
 # PROC
 type proc_last_kmsg, fs_type, proc_type;
+
+# Gatekeeper / Hermes data
+type vendor_gatekeeper_data_file, file_type, data_file_type;
